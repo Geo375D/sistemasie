@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Integración Escolar (SIE)</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: #cfd2d4;
+    }
+    .topbar {
+        height: 44px;
+        background: #10312B;
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+    }
+    .workspace {
+        flex: 1;
+        display: flex;
+        height: calc(100vh - 44px);
+    }
+    .frame-menu {
+        width: 86px;
+        height: 100%;
+        border: none;
+        background: #6b1d2f;
+        flex-shrink: 0;
+    }
+    .frame-contenido {
+        flex: 1;
+        height: 100%;
+        border: none;
+        background: #cfd2d4;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+        .workspace {
+            flex-direction: column;
+            height: auto;
+        }
+        .frame-menu {
+            width: 100%;
+            height: 64px;
+        }
+        .frame-contenido {
+            width: 100%;
+            min-height: calc(100vh - 108px);
+        }
+    }
+</style>
+</head>
+<body>
+    <header class="topbar">SISTEMA DE INTEGRACIÓN ESCOLAR (SIE)</header>
+    <div class="workspace">
+        <iframe class="frame-menu" src="menu_lateral.html" name="menuLateral" title="Menú lateral"></iframe>
+        <iframe class="frame-contenido" src="datos_generales.html" name="contenido" title="Contenido principal"></iframe>
+    </div>
+</body>
+</html>

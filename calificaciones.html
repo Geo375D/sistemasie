@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/sweetalert2.min.css" />
+    <link rel="stylesheet" href="css/css2.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #c8cbce;
+            padding: 18px 22px 28px;
+            color: #333333;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 14px;
+        }
+
+        /* Encabezado superior del alumno y créditos */
+        .top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eceef0;
+        }
+        .titulo-periodo {
+            font-size: 0.98rem;
+            font-weight: bold;
+            color: #2f3a37;
+        }
+        .titulo-periodo span {
+            font-weight: normal;
+            color: #8c9398;
+            font-size: 0.85rem;
+            margin-left: 6px;
+        }
+        .identidad-grid {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .dato-mini label {
+            display: block;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            color: #8c9398;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+        }
+        .dato-mini span {
+            font-size: 0.78rem;
+            font-weight: bold;
+            color: #374140;
+        }
+
+        .carrera-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(110px, 1fr));
+            gap: 12px;
+            padding: 14px 0 10px;
+        }
+        .semestre-bloque {
+            margin-bottom: 12px;
+        }
+        .semestre-bloque .dato-mini span {
+            font-size: 0.84rem;
+        }
+
+        .creditos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .creditos-header .etiqueta {
+            font-size: 0.78rem;
+            font-weight: bold;
+            color: #374140;
+        }
+        .creditos-header .resumen {
+            font-size: 0.72rem;
+            color: #2c6e63;
+            font-weight: bold;
+        }
+        .barra-creditos {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+        }
+        .barra-acum {
+            width: 21%;
+            background: #2f55d4;
+            height: 100%;
+        }
+        .barra-curso {
+            width: 10%;
+            background: #22a06b;
+            height: 100%;
+        }
+        .leyenda-creditos {
+            display: flex;
+            gap: 16px;
+            margin-top: 7px;
+            font-size: 0.68rem;
+            color: #6b7280;
+        }
+        .punto-azul::before,
+        .punto-verde::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        .punto-azul::before { background: #2f55d4; }
+        .punto-verde::before { background: #22a06b; }
+
+        /* 4 tarjetas de resumen */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .stat-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .stat-icono {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .ico-dorado { background: #fef3c7; color: #b45309; }
+        .ico-verde  { background: #d1fae5; color: #047857; }
+        .ico-rojo   { background: #fee2e2; color: #b91c1c; }
+        .ico-gris   { background: #f3f4f6; color: #4b5563; }
+
+        .stat-texto label {
+            display: block;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            color: #8c9398;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+        }
+        .stat-texto strong {
+            font-size: 1rem;
+            color: #222222;
+        }
+
+        /* Tabla de calificaciones del periodo */
+        .tabla-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .tabla-titulo {
+            font-size: 0.88rem;
+            font-weight: bold;
+            color: #374140;
+        }
+        .vista-btns {
+            display: flex;
+            gap: 4px;
+        }
+        .vista-btn {
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: #4b5563;
+            font-size: 0.72rem;
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+        .vista-btn.activa {
+            background: #e5e7eb;
+            font-weight: bold;
+        }
+
+        .tabla-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.74rem;
+        }
+        thead th {
+            background: #b89056;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 8px 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        thead th.izq {
+            text-align: left;
+            padding-left: 12px;
+        }
+        tbody td {
+            padding: 9px 8px;
+            border-bottom: 1px solid #eef0f2;
+            text-align: center;
+            color: #374151;
+            white-space: nowrap;
+        }
+        tbody td.izq {
+            text-align: left;
+            padding-left: 12px;
+        }
+        tbody tr:hover td {
+            background: #faf8f5;
+        }
+        .nota-pie {
+            margin-top: 10px;
+            font-size: 0.68rem;
+            color: #7c848b;
+            font-style: italic;
+        }
+
+        @media (max-width: 820px) {
+            .carrera-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .grid-dos { grid-template-columns: 1fr; }
+            .card { padding: 14px; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .carrera-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .card { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tarjeta superior: Datos del alumno y créditos -->
+    <div class="card">
+        <div class="top-meta">
+            <div class="titulo-periodo">
+                &#128203; Calificaciones <span>AGO-DIC26</span>
+            </div>
+            <div class="identidad-grid">
+                <div class="dato-mini"><label>No. Control</label><span>25300930</span></div>
+                <div class="dato-mini"><label>Nombre</label><span>GEORKAEF TORAL RUEDA</span></div>
+                <div class="dato-mini"><label>CURP</label><span>TORG070923HOCRDRA1</span></div>
+            </div>
+        </div>
+
+        <div class="carrera-grid">
+            <div class="dato-mini"><label>Carrera</label><span>(11) ING.SIST.COMP.</span></div>
+            <div class="dato-mini"><label>Plan</label><span>(2) ISIC-2010-224</span></div>
+            <div class="dato-mini"><label>Especialidad</label><span>POR ASIGNAR</span></div>
+            <div class="dato-mini"><label>Extensión</label><span>()</span></div>
+            <div class="dato-mini"><label>Modalidad</label><span>(P) PRESENCIAL</span></div>
+        </div>
+
+        <div class="semestre-bloque">
+            <div class="dato-mini"><label>Semestre</label><span>03 de 09 (máximo 12)</span></div>
+        </div>
+
+        <div class="creditos-header">
+            <span class="etiqueta">Créditos</span>
+            <span class="resumen">55 acumulados + 28 cursando de 260 · alcanzará el 31%</span>
+        </div>
+        <div class="barra-creditos">
+            <div class="barra-acum"></div>
+            <div class="barra-curso"></div>
+        </div>
+        <div class="leyenda-creditos">
+            <span class="punto-azul">Acumulados</span>
+            <span class="punto-verde">Este periodo</span>
+        </div>
+    </div>
+
+    <!-- 4 tarjetas de resumen -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icono ico-dorado">&#9733;</div>
+            <div class="stat-texto">
+                <label>Promedio</label>
+                <strong>—</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icono ico-verde">&#10003;</div>
+            <div class="stat-texto">
+                <label>Aprobadas</label>
+                <strong>0</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icono ico-rojo">&#10005;</div>
+            <div class="stat-texto">
+                <label>No Aprobadas</label>
+                <strong>0</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icono ico-gris">&#9203;</div>
+            <div class="stat-texto">
+                <label>Pendientes</label>
+                <strong>6</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de calificaciones del periodo -->
+    <div class="card">
+        <div class="tabla-header-bar">
+            <div class="tabla-titulo">&#128209; Calificaciones del periodo</div>
+
+        </div>
+
+        <div class="tabla-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="izq">Clave</th>
+                        <th class="izq">Materia</th>
+                        <th>Cr</th>
+                        <th>Re</th>
+                        <th>Cal</th>
+                        <th>TC</th>
+                        <th>T01</th>
+                        <th>T02</th>
+                        <th>T03</th>
+                        <th>T04</th>
+                        <th>T05</th>
+                        <th>T06</th>
+                        <th>T07</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="izq">ACD0908Q</td>
+                        <td class="izq">DES. SUSTENTABLE</td>
+                        <td>5</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="izq">ACF0904J</td>
+                        <td class="izq">CALC. VECT.</td>
+                        <td>5</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="izq">AED1026C</td>
+                        <td class="izq">ESTRUCTURA DE DATOS</td>
+                        <td>5</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>90</td>
+                        <td>90</td>
+                        <td>100</td>
+                        <td>90</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="izq">SCC1005C</td>
+                        <td class="izq">CULTURA EMPRESARIAL</td>
+                        <td>4</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="izq">SCC1013B</td>
+                        <td class="izq">INV. OPERACIONES</td>
+                        <td>4</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="izq">SCF1006C</td>
+                        <td class="izq">FISICA GRAL.</td>
+                        <td>5</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td>100</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="nota-pie">
+            T01, T02...: calificación por tema. NA = no alcanzada. Las calificaciones finales aparecen cuando el docente cierra la captura.
+        </p>
+    </div>
+
+</body>
+</html>

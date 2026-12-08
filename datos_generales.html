@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/sweetalert2.min.css" />
+    <link rel="stylesheet" href="css/datosalu.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #cfd2d4;
+            padding: 18px 24px;
+            color: #333;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+        }
+        .cabecera-alumno {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .foto-box {
+            width: 110px;
+            text-align: center;
+            font-size: 0.72rem;
+            color: #666;
+        }
+        .foto-marco {
+            width: 90px;
+            height: 110px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            color: #888;
+        }
+        .badge-vigente {
+            display: inline-block;
+            background: #6b538c;
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+        .datos-principales h2 {
+            font-size: 1.05rem;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .datos-principales p {
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            color: #444;
+        }
+        .credencial-box {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 0.72rem;
+            color: #666;
+        }
+        .grid-dos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .titulo-seccion {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #333;
+            border-left: 3px solid #BC955C;
+            padding-left: 8px;
+            margin-bottom: 12px;
+        }
+        .campo { margin-bottom: 10px; }
+        .campo label {
+            display: block;
+            font-size: 0.7rem;
+            color: #777;
+            margin-bottom: 2px;
+        }
+        .campo span {
+            display: block;
+            font-size: 0.82rem;
+            color: #222;
+            font-weight: 500;
+        }
+        .barra-bg {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .barra-fill {
+            width: 21%;
+            height: 100%;
+            background: #5b6abf;
+        }
+        @media (max-width: 768px) {
+         body { padding: 12px; }
+        .grid-dos { grid-template-columns: 1fr; }
+        .card { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card cabecera-alumno">
+        <div class="foto-box">
+            <div class="foto-marco">FOTO</div>
+            <div>Formato: JPG · Máx. 1MB</div>
+        </div>
+
+        <div class="datos-principales" style="flex:1;">
+            <h2>GEORKAEF TORAL RUEDA</h2>
+            <p><strong>No. Control:</strong> 25300930</p>
+            <p><strong>CURP:</strong> TORG070923HOCRDRA1</p>
+            <p><strong>Carrera:</strong> (11) ING.SIST.COMP.</p>
+            <p><strong>Plan:</strong> (2) ISIC-2010-224 DE 260 CREDITOS</p>
+            <p><strong>Modalidad:</strong> (P) PRESENCIAL</p>
+            <span class="badge-vigente">VIGENTE</span>
+        </div>
+
+        <div class="credencial-box">
+            <div style="font-size:1.3rem; margin-bottom:4px;">📱</div>
+            <div>Identificación Digital</div>
+        </div>
+    </div>
+
+    <div class="grid-dos">
+        <div class="card">
+            <div class="titulo-seccion">Datos Personales</div>
+            <div class="campo"><label>Calle</label><span>CTO. VALLE DE TOLUCA</span></div>
+            <div class="campo"><label>Número</label><span>LOTE 8 - 4</span></div>
+            <div class="campo"><label>Colonia</label><span>VALLE REAL</span></div>
+            <div class="campo"><label>Ciudad</label><span>POMOCA</span></div>
+            <div class="campo"><label>Código Postal</label><span>86247</span></div>
+            <div class="campo"><label>Correo Personal</label><span>georkaeftoralrueda@gmail.com</span></div>
+            <div class="campo"><label>Correo Institucional</label><span>l25300930@villahermosa.tecnm.mx</span></div>
+            <div class="campo"><label>Fecha de Nacimiento</label><span>2007-09-23</span></div>
+        </div>
+
+        <div class="card">
+            <div class="titulo-seccion">Datos Académicos</div>
+            <div class="campo"><label>Escuela de Procedencia</label><span>(6645) COLEGIO DE BACHILLERES PLANTEL NUM. 28, (27004) CENTRO</span></div>
+            <div class="campo"><label>Periodo de Ingreso</label><span>(2253) AGO-DIC25</span></div>
+            <div class="campo"><label>Periodo Actual o Último</label><span>(03) (2263) AGO-DIC26</span></div>
+            <div class="campo">
+                <label>Créditos Acumulados — 55.00 (21%)</label>
+                <div class="barra-bg"><div class="barra-fill"></div></div>
+            </div>
+            <div class="campo"><label>Tutor</label><span>LLOYDA SANCHEZ MARIN</span></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-itunes-app" content="app-id=6825007068">
+    <title>SIE Alumnos</title>
+    <!-- <link rel="icon" href="/intertec/img/sie256.ico" type="image/x-icon" /> -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/sweetalert2.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!--<script src="/intertec/js/sweetalert2.min.js"></script> -->
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6F7271 0%, #10312B 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* FONDO ANIMADO */
+        .sie-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .sie-bg::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #BC955C 0%, transparent 65%);
+            opacity: 0.12;
+            top: -200px;
+            right: -150px;
+            animation: pulse-orb 8s ease-in-out infinite alternate;
+        }
+
+        .sie-bg::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #BC955C 0%, transparent 65%);
+            opacity: 0.08;
+            bottom: -100px;
+            left: -100px;
+            animation: pulse-orb 10s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes pulse-orb {
+            from { transform: scale(1); opacity: 0.06; }
+            to   { transform: scale(1.2); opacity: 0.15; }
+        }
+
+        /* NAVBAR */
+        .navbar.fixed-top {
+            background: #10312B !important;
+            padding: 0 24px;
+            height: 58px;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.25);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+
+        .navbar.fixed-top h3 {
+            color: #FFFFFF;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+	.main {
+    	    position: relative;
+    	    z-index: 1;
+    	    min-height: calc(100vh - 116px);
+    	    display: flex;
+    	    align-items: center;
+    	    justify-content: center;
+    	    padding: 20px 16px;
+    	    margin-top: 58px;
+    	    margin-bottom: 58px;
+	}
+
+        /* CARD LOGIN */
+        .login-card {
+    	    background: rgba(255,255,255,0.08);
+    	    border: 1px solid rgba(255,255,255,0.15);
+    	    border-radius: 28px;
+    	    backdrop-filter: blur(20px);
+    	    box-shadow: 0 30px 80px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.12);
+    	    overflow: hidden;
+    	    width: 100%;
+    	    max-width: 420px;
+    	    margin-left: auto;
+    	    margin-right: auto;
+    	    animation: aparecer 0.5s ease-out forwards;
+	}
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HEADER CARD */
+        .login-card-header {
+            background: #BC955C;
+            padding: 20px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card-header::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .login-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .login-card-header h6 {
+            color: #FFFFFF;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LOGO */
+        .login-logo-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 28px 0 24px;
+        }
+
+        .login-logo-outer {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .login-logo-outer::before,
+        .login-logo-outer::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+
+        .login-logo-outer::before {
+            border-top-color: #BC955C;
+            border-right-color: rgba(255,255,255,0.1);
+            animation: spin 4s linear infinite;
+        }
+
+        .login-logo-outer::after {
+            inset: -12px;
+            border-bottom-color: #BC955C;
+            border-left-color: rgba(255,255,255,0.06);
+            animation: spin 7s linear infinite reverse;
+            opacity: 0.6;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .login-logo-inner {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #BC955C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px #BC955C, inset 0 0 20px rgba(255,255,255,0.04);
+        }
+
+        .login-logo-inner img {
+            width: 62px;
+            height: 62px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* BODY CARD */
+        .login-card-body {
+            padding: 0 28px 28px;
+        }
+
+        /* LABELS */
+        .login-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .login-label span {
+            color: #ff6b6b;
+        }
+
+        /* INPUTS */
+        .login-input {
+            width: 100%;
+            background: rgba(255,255,255,0.08) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            border-radius: 12px !important;
+            padding: 13px 16px !important;
+            font-size: 0.9rem !important;
+            font-family: 'Poppins', sans-serif !important;
+            color: #fff !important;
+            transition: all 0.3s ease !important;
+            outline: none !important;
+        }
+
+        .login-input::placeholder {
+            color: rgba(255,255,255,0.3) !important;
+        }
+
+        .login-input:focus {
+            background: rgba(255,255,255,0.12) !important;
+            border-color: #BC955C !important;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.08) !important;
+            color: #fff !important;
+        }
+
+        .mb-login {
+            margin-bottom: 18px;
+        }
+
+        /* BOTÓN */
+        .login-btn {
+            width: 100%;
+            background: #BC955C !important;
+            border: none !important;
+            border-radius: 12px !important;
+            padding: 14px !important;
+            font-size: 0.88rem !important;
+            font-weight: 700 !important;
+            font-family: 'Poppins', sans-serif !important;
+            color: #FFFFFF !important;
+            letter-spacing: 1.5px !important;
+            text-transform: uppercase !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2) !important;
+            margin-top: 6px;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3) !important;
+        }
+
+        .login-btn:active {
+            transform: translateY(0) !important;
+        }
+
+        /* RECUPERAR CLAVE */
+        .login-recover {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .login-recover:hover {
+            color: #BC955C;
+        }
+
+        /* FOOTER CARD */
+        .login-card-footer {
+            background: rgba(255,255,255,0.04);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* FOOTER */
+        .navbar.fixed-bottom {
+            background: #10312B !important;
+            border-top: 1px solid rgba(255,255,255,0.08) !important;
+            z-index: 1000;
+        }
+
+        .footer-copyright {
+            color: rgba(255,255,255,0.35) !important;
+            font-size: 0.72rem !important;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-copyright a {
+            color: #BC955C !important;
+            text-decoration: none;
+        }
+
+        .footer-copyright a:hover {
+            color: #fff !important;
+        }
+
+
+        /* APP SIE ESTUDIANTES */
+        .app-box {
+            display: none;
+            margin: 0 28px 22px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            align-items: center;
+            gap: 14px;
+        }
+        .app-box.ver { display: flex; }
+        .app-box .app-ico {
+            flex: 0 0 auto;
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: #BC955C;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .app-box .app-ico svg { width: 22px; height: 22px; fill: #FFFFFF; }
+        .app-box .app-txt { flex: 1; min-width: 0; }
+        .app-box .app-txt b { display: block; color: #fff; font-size: 0.82rem; font-weight: 700; }
+        .app-box .app-txt small { color: rgba(255,255,255,0.55); font-size: 0.7rem; }
+        .app-store {
+            flex: 0 0 auto;
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #000; color: #fff !important;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 7px 12px;
+            text-decoration: none !important;
+            line-height: 1.1;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+        .app-store:hover { transform: translateY(-2px); border-color: #BC955C; }
+        .app-store svg { width: 18px; height: 18px; fill: #fff; }
+        .app-store span { display: flex; flex-direction: column; font-size: 0.58rem; letter-spacing: .3px; }
+        .app-store span b { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+        .app-box { flex-wrap: wrap; }
+        .app-btns { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
+        .app-btns .app-store { display: none; }
+        .app-btns .app-store.ver { display: inline-flex; }
+        .app-btns .app-store.prox { opacity: .5; cursor: default; }
+        .app-btns .app-store.prox:hover { transform: none; border-color: rgba(255,255,255,0.35); }
+        .app-box .app-txt small { display: block; line-height: 1.35; }
+        @media (max-width: 640px) {
+            .app-box { margin: 0 20px 20px; }
+            .app-btns { flex: 1 1 100%; flex-direction: row; }
+            .app-btns .app-store { flex: 1 1 0; justify-content: center; padding: 7px 8px; }
+            .app-store span b { font-size: 0.82rem; }
+        }
+        @media (max-width: 380px) {
+            .app-box { margin: 0 16px 18px; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            .navbar.fixed-top h3 {
+                font-size: 0.68rem;
+                letter-spacing: 1.5px;
+            }
+
+            .login-card {
+                border-radius: 22px;
+            }
+
+            .login-card-body {
+                padding: 0 20px 24px;
+            }
+
+            .login-logo-outer {
+                width: 85px;
+                height: 85px;
+            }
+
+            .login-logo-inner {
+                width: 85px;
+                height: 85px;
+            }
+
+            .login-logo-inner img {
+                width: 52px;
+                height: 52px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .navbar.fixed-top h3 { font-size: 0.6rem; }
+            .login-card-body { padding: 0 16px 20px; }
+        }
+    </style>
+</head>
+
+</body>
+
+<body>
+
+    <div class="sie-bg"></div>
+
+    <nav class="navbar fixed-top navbar-light justify-content-center" style="background-color: #10312B; color: #FFFFFF"; text-align: center;>
+        <h3>Sistema de Integración Escolar (SIE)</h3>
+    </nav>
+
+    <div role="main" class="main shop py-4">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5 mb-5 mb-lg-0">
+
+                    <div class="login-card">
+
+                        <!-- HEADER -->
+                        <div class="login-card-header">
+                            <h6 class="mb-0 fw-bold text-center py-1">Iniciar Sesión</h6>
+                        </div>
+
+                        <!-- LOGO -->
+                        <div class="login-logo-wrap">
+                            <div class="login-logo-outer">
+                                <div class="login-logo-inner">
+                                    <a href="https://villahermosa.sistemasie.app                         ">
+                                        <img src="img/logo.png" alt="Logo">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BODY -->
+                        <div class="login-card-body">
+                            <form id="frmSignIn" class="needs-validation">
+                                <input type="hidden" name="Opc" value="MAIN">
+                                <input type="hidden" name="psie" value="villahermosa">
+
+                                <div class="mb-login">
+                                    <label class="login-label">Número de Control <span>*</span></label>
+                                    <input type="text" name="Control" size="10" maxlength="10"
+                                        class="login-input" autocomplete="off" required="">
+                                </div>
+
+                                <div class="mb-login">
+                                    <label class="login-label">Clave de Acceso <span>*</span></label>
+                                    <input type="password" size="10" maxlength="30" name="password"
+                                        class="login-input" autocomplete="off">
+                                </div>
+
+                                <div class="mb-login">
+                                    <input type="submit" name="aceptar" value="ACEPTAR" class="login-btn">
+                                </div>
+
+								<span class="login-recover"
+									  onclick="window.parent.location='/villahermosa/indexestudianteca2.html?v=20260926'">
+									Recuperar Clave de Acceso
+								</span>
+                            </form>
+                        </div>
+
+
+                        <!-- APP SIE ESTUDIANTES
+                             data-url     : enlace de la App Store (iPhone)
+                             data-android : enlace de Google Play, p. ej.
+                                            https://play.google.com/store/apps/details?id=mx.esie.estudiantes
+                             El boton sin enlace no se muestra; sin ninguno, tampoco el recuadro. -->
+                        <div class="app-box" id="appBox" data-url="https://apps.apple.com/mx/app/id6825007068" data-android="https://play.google.com/store/apps/details?id=app.sistemasie.estudiantes">
+                            <div class="app-ico">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7C5.9 1 5 1.9 5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm-5 21c-.83 0-1.5-.67-1.5-1.5S11.17 19 12 19s1.5.67 1.5 1.5S12.83 22 12 22zm5-4H7V4h10v14z"/></svg>
+                            </div>
+                            <div class="app-txt">
+                                <b>App SIE Estudiantes</b>
+                                <small id="appTxt">Consulta tu información desde tu celular</small>
+                            </div>
+                            <div class="app-btns" id="appBtns">
+                            <a class="app-store" id="appLink" href="#" target="_blank" rel="noopener" aria-label="Descargar la app SIE Estudiantes en la App Store">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v12.2l4.3-4.3 1.4 1.4L12 18l-6.7-6.7 1.4-1.4 4.3 4.3V2h2zM4 20h16v2H4z"/></svg>
+                                <span>Descárgala en la<b>App Store</b></span>
+                            </a>
+                            <a class="app-store" id="appLinkAnd" href="#" target="_blank" rel="noopener" aria-label="Descargar la app SIE Estudiantes en Google Play">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19l10-9.5-10-9.5zm11.3 10.7l2.6 2.5-11 6.2 8.4-8.7zm0-2.4L6.9 2.1l11 6.2-2.6 2.5zm1.4 1.2l3-2.8 2 1.1c.9.5.9 1.3 0 1.8l-2 1.1-3-2.9z"/></svg>
+                                <span>Disponible en<b>Google Play</b></span>
+                            </a>
+                            </div>
+                        </div>
+
+                        <!-- FOOTER CARD -->
+                        <div class="login-card-footer">
+                            Bienvenido
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar fixed-bottom justify-content-center navbar-expand-sm">
+        <div class="footer-copyright text-center py-3">&copy; 2026 Copyright:
+            <a href="http://esie.mx" target="_blank">esie.mx</a>
+        </div>
+    </nav>
+
+<script>
+(function () {
+    var box = document.getElementById('appBox');
+    if (!box) return;
+    var ios = (box.getAttribute('data-url') || '').trim(), and = (box.getAttribute('data-android') || '').trim();
+    var bIos = document.getElementById('appLink'), bAnd = document.getElementById('appLinkAnd');
+    if (ios) { bIos.href = ios; bIos.classList.add('ver'); }
+    if (and) { bAnd.href = and; bAnd.classList.add('ver'); }
+    else if (ios) {
+        // Sin enlace de Google Play: "Proximamente", sin accion
+        bAnd.removeAttribute('href'); bAnd.removeAttribute('target');
+        bAnd.setAttribute('aria-disabled', 'true');
+        bAnd.setAttribute('aria-label', 'Pr\u00f3ximamente en Google Play');
+        bAnd.title = 'Pr\u00f3ximamente en Google Play';
+        bAnd.querySelector('span').firstChild.nodeValue = 'Pr\u00f3ximamente en';
+        bAnd.classList.add('ver', 'prox');
+        bAnd.addEventListener('click', function (e) { e.preventDefault(); });
+    }
+    if (!ios && !and) return;
+    // En Android, Google Play primero
+    if (and && /android/i.test(navigator.userAgent)) bAnd.parentNode.insertBefore(bAnd, bIos);
+    if (!ios) document.getElementById('appTxt').textContent = 'Consulta tu informaci\u00f3n desde tu Android';
+    box.classList.add('ver');
+})();
+</script>
+<!--<script src="/intertec/js/verclave.js?v=1"></script>
+<script src="/intertec/js/loginaviso.js?v=1"></script> -->
+<BR><P ALIGN=RIGHT><I>Sistema de Integración Escolar                                                  </I></P>
+
+<script>
+const USUARIO = "25300930";
+const CONTRASENA = "Squirtle_2007";
+
+document.getElementById("frmSignIn").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const control = document.querySelector('[name="Control"]').value.trim();
+    const password = document.querySelector('[name="password"]').value;
+
+    if (control === USUARIO && password === CONTRASENA) {
+        window.location.href = "inicio.html"; // <-- Pon aquí el nombre exacto de tu 2do HTML
+    } else {
+        alert("Número de control o clave incorrectos.");
+    }
+});
+</script>
+</body>
+</html>

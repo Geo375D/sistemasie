@@ -1,0 +1,111 @@
+/* Menu del estudiante - SIE */
+        /* Colores de cada institucion (tabla dinsti) */
+        :root {
+            --mt-fondo:  var(--sw-swmenb);   /* fondo del menu */
+            --mt-activo: var(--sw-swtapb);   /* marca de la opcion abierta */
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+            background-color: var(--mt-fondo);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: var(--mt-fondo);
+        }
+
+        /* Lista con desplazamiento, sin barra visible */
+        .mt-lista {
+            list-style: none;
+            margin: 0;
+            padding: 6px 0;
+            flex: 1 1 auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;           /* Firefox */
+        }
+        .mt-lista::-webkit-scrollbar { display: none; }   /* Chrome, Edge */
+
+        .mt-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 9px 2px 8px;
+            margin: 2px 4px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.82);
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color .18s ease, color .18s ease;
+        }
+
+        .mt-item i {
+            font-size: 1.25rem;
+            line-height: 1;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Texto: maximo 3 lineas, sin cortar palabras a la mitad */
+        .mt-item span {
+            font-size: 0.6rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 0;
+            overflow-wrap: anywhere;          /* respaldo si una palabra no cabe */
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            hyphens: auto;
+            max-width: 100%;
+        }
+
+        .mt-item:hover,
+        .mt-item:focus-visible {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            outline: none;
+        }
+
+        /* Opcion abierta */
+        .mt-item.activo {
+            background-color: rgba(255, 255, 255, 0.20);
+            color: #fff;
+        }
+        .mt-item.activo::before {
+            content: "";
+            position: absolute;
+            left: -4px;
+            top: 8px;
+            bottom: 8px;
+            width: 4px;
+            border-radius: 0 4px 4px 0;
+            background-color: var(--mt-activo);
+        }
+
+        /* Salir: fijo abajo y separado */
+        .mt-pie {
+            flex: 0 0 auto;
+            padding: 6px 0 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .mt-salir { color: rgba(255, 255, 255, 0.70); }
+        .mt-salir:hover,
+        .mt-salir:focus-visible {
+            background-color: rgba(0, 0, 0, 0.25);
+            color: #fff;
+        }
